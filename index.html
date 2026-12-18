@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>核电发展史 · 从发现裂变到第四代反应堆</title>
+<meta name="description" content="核电发展历史时间线与重大核事故整理：从1938年发现核裂变，到切尔诺贝利、福岛，再到第四代反应堆。">
+<style>
+  :root{
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1d1f22; --muted:#5d636b; --line:#e3e1da;
+    --accent:#0f6e6a; --accent-soft:#e2f0ee;
+    --l7:#7a1020; --l6:#b3261e; --l5:#d4581a; --l4:#d99a14; --l3:#8a8f2a; --l2:#5b8c5a; --l1:#5a7d9a; --l0:#8a8f96;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141619; --paper:#1c1f23; --ink:#e9e7e1; --muted:#9aa1a9; --line:#2c3036; --accent:#5cc2b8; --accent-soft:#1f3432; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:600}
+  h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:10px 0 16px;font-weight:700}
+  .lede{font-size:18px;color:var(--muted);max-width:720px;margin:0}
+  nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font-size:15px;white-space:nowrap}
+  nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--ink)}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:28px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 28px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:32px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .stat b{display:block;font-size:28px;line-height:1.2}
+  .stat span{color:var(--muted);font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  /* timeline */
+  .era{margin:36px 0 8px;font-size:20px;font-weight:700}
+  .era small{display:block;font-weight:400;color:var(--muted);font-size:15px}
+  ol.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+  ol.tl li{position:relative;padding:10px 0 14px 18px}
+  ol.tl li::before{content:"";position:absolute;left:-29px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+  ol.tl li.acc::before{background:var(--l6);border-color:var(--l6)}
+  .date{font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+  li.acc .date{color:var(--l6)}
+  .ev-title{font-weight:600}
+  .ev-body{color:var(--muted);margin:2px 0 0}
+  .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;color:var(--muted);vertical-align:2px}
+  /* INES */
+  .ines{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:8px 0 10px}
+  .ines div{color:#fff;border-radius:6px;padding:10px 8px;font-size:13px;line-height:1.35;min-height:92px}
+  .ines b{display:block;font-size:20px}
+  @media (max-width:760px){.ines{grid-template-columns:repeat(4,1fr)}}
+  .lv7{background:var(--l7)}.lv6{background:var(--l6)}.lv5{background:var(--l5)}.lv4{background:var(--l4)}
+  .lv3{background:var(--l3)}.lv2{background:var(--l2)}.lv1{background:var(--l1)}.lv0{background:var(--l0)}
+  .note{font-size:14px;color:var(--muted)}
+  /* accident cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column}
+  .card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .card h3{margin:0;font-size:19px;line-height:1.35}
+  .card .meta{color:var(--muted);font-size:14px;margin:4px 0 10px}
+  .badge{flex:none;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+  .card p{margin:0 0 8px;font-size:15px}
+  .card dl{margin:auto 0 0;padding-top:10px;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+  .card dt{color:var(--muted)} .card dd{margin:0}
+  /* chart */
+  .bars{display:grid;grid-template-columns:70px 1fr;gap:8px 12px;align-items:center;max-width:640px}
+  .bar{height:22px;border-radius:4px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:13px;font-weight:600;min-width:28px}
+  /* lessons */
+  .lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .lesson{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px}
+  .lesson h4{margin:0 0 4px;font-size:17px}
+  .lesson p{margin:0;color:var(--muted);font-size:15px}
+  ul.refs{padding-left:20px;font-size:15px}
+  footer{padding:32px 0 60px;color:var(--muted);font-size:14px}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:var(--paper)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--accent-soft)}
+  .tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">NUCLEAR POWER · A HISTORY</div>
+    <h1>核电发展史<br>从发现裂变到第四代反应堆</h1>
+    <p class="lede">1938 年，人类第一次把铀原子核"劈开"；不到二十年后，核电站开始向电网送电。本页按时间整理核能发电的关键节点，并逐一梳理历史上的重大核事故：它们如何发生、造成了什么后果、又如何改变了整个行业。</p>
+    <div class="stats">
+      <div class="stat"><b>1954</b><span>第一座并网核电站（苏联奥布宁斯克）</span></div>
+      <div class="stat"><b>约 440 座</b><span>全球在运核电机组（2025 年前后）</span></div>
+      <div class="stat"><b>约 9%</b><span>核电占全球发电量的比例</span></div>
+      <div class="stat"><b>2 起</b><span>INES 最高的 7 级事故：切尔诺贝利、福岛</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#timeline">发展时间线</a>
+  <a href="#ines">事故分级</a>
+  <a href="#accidents">重大核事故</a>
+  <a href="#compare">事故对比</a>
+  <a href="#lessons">事故带来的改变</a>
+  <a href="#refs">参考资料</a>
+</div></nav>
+
+<main>
+<section id="timeline"><div class="wrap">
+  <h2>发展时间线</h2>
+  <p class="sub">按阶段划分，红点为事故。可按阶段筛选。</p>
+  <div class="chips" id="eraChips"></div>
+  <div id="timelineBody"></div>
+</div></section>
+
+<section id="ines"><div class="wrap">
+  <h2>国际核与放射事件分级（INES）</h2>
+  <p class="sub">国际原子能机构（IAEA）与经合组织核能署于 1990 年推出的 0–7 级量表，每升一级，严重程度约增加十倍。1–3 级称"事件"，4–7 级称"事故"。</p>
+  <div class="ines">
+    <div class="lv7"><b>7</b>特大事故<br>放射性物质大量释放，广泛健康与环境影响</div>
+    <div class="lv6"><b>6</b>重大事故<br>明显释放，需全面实施应急对策</div>
+    <div class="lv5"><b>5</b>具有场外风险的事故<br>有限释放或堆芯严重损坏</div>
+    <div class="lv4"><b>4</b>无明显场外风险的事故<br>少量释放，或堆芯局部熔化</div>
+    <div class="lv3"><b>3</b>严重事件</div>
+    <div class="lv2"><b>2</b>事件</div>
+    <div class="lv1"><b>1</b>异常</div>
+    <div class="lv0"><b>0</b>偏差<br>无安全意义</div>
+  </div>
+  <p class="note">注：1990 年以前的事故等级为事后追评。部分事件（如戈亚尼亚）属于放射源事故而非核电站事故，因影响重大一并收录并加以标注。</p>
+</div></section>
+
+<section id="accidents"><div class="wrap">
+  <h2>重大核事故</h2>
+  <p class="sub">收录 INES 4 级及以上的主要核事故，以及几起对核电行业影响深远的事件。</p>
+  <div class="chips" id="accChips"></div>
+  <div class="cards" id="accCards"></div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <h2>事故对比</h2>
+  <p class="sub">按 INES 等级统计本页收录的事故（不含未评级事件），以及三起最受关注的核电站事故并列比较。</p>
+  <div class="bars" id="levelBars"></div>
+  <div class="tablewrap" style="margin-top:32px">
+  <table>
+    <thead><tr><th></th><th>三哩岛（1979）</th><th>切尔诺贝利（1986）</th><th>福岛第一（2011）</th></tr></thead>
+    <tbody>
+      <tr><th>INES</th><td>5 级</td><td>7 级</td><td>7 级</td></tr>
+      <tr><th>堆型</th><td>压水堆（PWR）</td><td>石墨慢化沸水堆（RBMK-1000）</td><td>沸水堆（BWR）</td></tr>
+      <tr><th>直接起因</th><td>阀门卡开 + 仪表误导 + 操作员误判</td><td>安全试验中违规操作 + 堆型设计缺陷，功率暴增</td><td>地震引发海啸，全厂断电，失去冷却</td></tr>
+      <tr><th>堆芯</th><td>约一半熔化，留在压力容器内</td><td>反应堆爆炸、石墨起火，堆芯暴露</td><td>1–3 号机组堆芯熔毁，1、3、4 号厂房氢爆</td></tr>
+      <tr><th>放射性释放</th><td>极少量</td><td>最严重的一次</td><td>约为切尔诺贝利的十分之一量级</td></tr>
+      <tr><th>人员伤亡</th><td>无辐射致死</td><td>急性放射病致死 28 人，事故当场 2 人；远期癌症死亡估计数千</td><td>无急性辐射死亡；1 名工人肺癌死亡被认定与辐射有关；疏散相关死亡逾 2000 人</td></tr>
+      <tr><th>疏散</th><td>建议性疏散</td><td>约 35 万人迁离，设 30 公里禁区</td><td>最多约 16 万人撤离</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section id="lessons"><div class="wrap">
+  <h2>事故带来的改变</h2>
+  <p class="sub">每一次重大事故都推动了安全规则和反应堆设计的演进。</p>
+  <div class="lessons">
+    <div class="lesson"><h4>温茨凯尔 → 安全壳与过滤</h4><p>烟囱顶端加装的过滤器（"科克罗夫特的蠢事"）拦截了大量放射性物质，证明了纵深防御的价值。英国随后建立独立核安全监管。</p></div>
+    <div class="lesson"><h4>三哩岛 → 人因工程</h4><p>美国核管会全面改革：控制室重新设计、模拟机培训、成立核电运行研究院（INPO），开启"安全文化"建设。</p></div>
+    <div class="lesson"><h4>切尔诺贝利 → 国际协作</h4><p>"安全文化"一词由此正式提出；成立世界核电运营者协会（WANO），签订《及早通报核事故公约》《核安全公约》，RBMK 堆型全面改造。</p></div>
+    <div class="lesson"><h4>福岛 → 极端外部灾害</h4><p>各国开展"压力测试"，加强防洪、移动电源和氢气控制；日本成立核规制委员会；德国等国加速弃核，而第三代非能动安全设计受到更多重视。</p></div>
+    <div class="lesson"><h4>东海村 → 燃料循环设施</h4><p>临界事故暴露了核燃料加工设施的监管盲区，日本修订《核原料物质、核燃料物质及反应堆规制法》，加强对燃料设施的检查。</p></div>
+    <div class="lesson"><h4>戈亚尼亚 → 放射源管理</h4><p>推动 IAEA《放射源安全和保安行为准则》，各国建立废弃放射源登记与回收制度。</p></div>
+  </div>
+</div></section>
+
+<section id="refs"><div class="wrap">
+  <h2>参考资料</h2>
+  <ul class="refs">
+    <li><a href="https://www.iaea.org/resources/databases/international-nuclear-and-radiological-event-scale">IAEA：国际核与放射事件分级表（INES）</a></li>
+    <li><a href="https://pris.iaea.org/PRIS/">IAEA 动力堆信息系统（PRIS）</a></li>
+    <li><a href="https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/chernobyl-accident">World Nuclear Association：Chernobyl Accident 1986</a></li>
+    <li><a href="https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/fukushima-daiichi-accident">World Nuclear Association：Fukushima Daiichi Accident</a></li>
+    <li><a href="https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html">U.S. NRC：Backgrounder on the Three Mile Island Accident</a></li>
+    <li><a href="https://world-nuclear.org/information-library/current-and-future-generation/outline-history-of-nuclear-energy">World Nuclear Association：Outline History of Nuclear Energy</a></li>
+    <li><a href="https://www.unscear.org/">UNSCEAR：联合国原子辐射效应科学委员会报告</a></li>
+  </ul>
+  <p class="note">伤亡与释放量数字在不同来源中存在差异，本页采用国际机构公布的常用数值，仅供科普参考。</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">核电发展史 · 资料整理截至 2025 年 · 纯静态页面，托管于 GitHub Pages</div></footer>
+
+<script>
+const ERAS = [
+  {id:"science", name:"科学奠基", range:"1896–1945", desc:"从放射性的发现到第一次链式反应"},
+  {id:"pioneer", name:"和平利用的起步", range:"1946–1965", desc:"实验堆、第一代原型核电站"},
+  {id:"boom", name:"大规模建设", range:"1966–1985", desc:"第二代商用堆遍地开花，石油危机推动扩张"},
+  {id:"slow", name:"切尔诺贝利之后", range:"1986–2010", desc:"建设停滞，第三代反应堆出现，中国起步"},
+  {id:"now", name:"福岛之后与新一轮发展", range:"2011–今", desc:"弃核与复兴并存，三代堆投运，四代堆与小堆登场"}
+];
+
+const EVENTS = [
+  {era:"science", date:"1896", t:"贝克勒尔发现铀的放射性", b:"法国物理学家亨利·贝克勒尔发现铀盐能使照相底片感光，开启了核物理研究。1898 年居里夫妇发现钋和镭。"},
+  {era:"science", date:"1905", t:"爱因斯坦提出质能方程 E=mc²", b:"揭示质量可以转化为巨大能量，为核能提供了理论基础。"},
+  {era:"science", date:"1932", t:"查德威克发现中子", b:"不带电的中子能轻易进入原子核，成为引发核反应的理想\"子弹\"。"},
+  {era:"science", date:"1938–1939", t:"发现核裂变", b:"哈恩与施特拉斯曼在实验中发现铀被中子轰击后产生钡；迈特纳与弗里施给出\"裂变\"的物理解释，并指出会释放巨大能量。"},
+  {era:"science", date:"1942.12.02", t:"芝加哥一号堆：人类首次自持链式反应", b:"费米领导团队在芝加哥大学看台下建成石墨反应堆，实现可控的自持链式裂变反应，是曼哈顿计划的一部分。"},
+  {era:"science", date:"1945", t:"原子弹问世", b:"7 月\"三位一体\"核试验，8 月广岛、长崎遭原子弹轰炸。核能首先以武器形式进入世界。"},
+
+  {era:"pioneer", date:"1951.12.20", t:"EBR-I 首次用核能发电", b:"美国爱达荷州的实验增殖堆 I 号点亮了 4 只灯泡，是核能发电的第一次。"},
+  {era:"pioneer", date:"1952.12.12", t:"加拿大乔克河 NRX 反应堆事故", b:"操作失误导致功率失控、堆芯局部熔化，后来的美国总统卡特曾作为海军军官参与清理。", acc:true},
+  {era:"pioneer", date:"1953.12.08", t:"艾森豪威尔\"原子用于和平\"演讲", b:"在联合国大会提出和平利用原子能，推动核技术向民用开放，并促成了后来 IAEA 的成立。"},
+  {era:"pioneer", date:"1954.01", t:"首艘核潜艇\"鹦鹉螺号\"下水", b:"美国海军核动力计划（里科弗主导）培养了压水堆技术，后来成为全球主流核电堆型的源头。"},
+  {era:"pioneer", date:"1954.06.27", t:"奥布宁斯克核电站并网", b:"苏联 AM-1 反应堆（5 MW）向电网送电，成为世界第一座并网发电的核电站。"},
+  {era:"pioneer", date:"1956.10.17", t:"英国卡尔德霍尔核电站投运", b:"世界首座工业规模核电站，由伊丽莎白二世主持启用，镁诺克斯（Magnox）气冷堆，兼产钚。"},
+  {era:"pioneer", date:"1957", t:"国际原子能机构成立；希平港核电站投运", b:"IAEA 于 7 月成立。12 月，美国宾夕法尼亚州希平港核电站发电，是美国第一座商业规模压水堆核电站。"},
+  {era:"pioneer", date:"1957.09.29", t:"克什特姆核事故（苏联）", b:"马雅克核设施的高放废液储罐爆炸，INES 6 级。苏联长期对外保密。", acc:true},
+  {era:"pioneer", date:"1957.10.10", t:"温茨凯尔大火（英国）", b:"产钚石墨堆起火燃烧数日，INES 5 级，是英国最严重的核事故。", acc:true},
+  {era:"pioneer", date:"1960", t:"首批商用轻水堆", b:"美国扬基-罗电站（压水堆）和德累斯顿 1 号（沸水堆）投运，压水堆与沸水堆两条路线成形。"},
+  {era:"pioneer", date:"1961.01.03", t:"SL-1 反应堆事故（美国）", b:"军用小型实验堆因控制棒被过度抽出发生瞬发临界爆炸，3 名操作员死亡，是美国唯一致死的反应堆事故。", acc:true},
+
+  {era:"boom", date:"1960s 后期", t:"\"交钥匙\"订单潮", b:"西屋、通用电气以固定价格出售核电站，美国核电订单激增，单机容量迅速扩大到 1000 MW 级。"},
+  {era:"boom", date:"1968", t:"《不扩散核武器条约》签署", b:"1970 年生效，确立\"不扩散、裁军、和平利用\"三大支柱，IAEA 承担核查职责。"},
+  {era:"boom", date:"1969.01.21", t:"吕桑实验堆事故（瑞士）", b:"地下洞室中的实验堆冷却失效、燃料熔化，INES 4 级。", acc:true},
+  {era:"boom", date:"1973–1974", t:"石油危机与法国\"梅斯梅尔计划\"", b:"石油禁运后，法国决定大规模发展核电，此后核电占法国发电量约七成。日本、韩国等国也加速建设。"},
+  {era:"boom", date:"1975.03.22", t:"布朗斯费里电站电缆火灾（美国）", b:"工人用蜡烛检查漏气引燃电缆，损坏了大量安全系统控制线路，推动了核电站防火规范。", acc:true},
+  {era:"boom", date:"1979.03.28", t:"三哩岛事故（美国）", b:"2 号机组堆芯部分熔化，INES 5 级。美国此后数十年几乎没有新核电站开工。", acc:true},
+  {era:"boom", date:"1980.03.13", t:"圣洛朗核电站事故（法国）", b:"A2 机组部分燃料熔化，INES 4 级。", acc:true},
+
+  {era:"slow", date:"1986.04.26", t:"切尔诺贝利事故（苏联乌克兰）", b:"4 号机组在安全试验中爆炸，INES 7 级，人类史上最严重的核事故，深刻改变了全球核电格局。", acc:true},
+  {era:"slow", date:"1987.09", t:"戈亚尼亚放射源事故（巴西）", b:"废弃医疗设备中的铯-137 源被拆开，造成 4 人死亡，INES 5 级。", acc:true},
+  {era:"slow", date:"1991.12.15", t:"秦山核电站并网", b:"中国自行设计建造的第一座核电站（30 万千瓦压水堆）并网发电，结束中国大陆无核电的历史。"},
+  {era:"slow", date:"1994", t:"大亚湾核电站投入商运", b:"中国大陆首座大型商用核电站，引进法国技术，所发电力大部分输往香港。"},
+  {era:"slow", date:"1996", t:"首台第三代反应堆投运", b:"日本柏崎刈羽 6 号机组（ABWR 先进沸水堆）投入商运，标志着第三代核电进入商业运行。"},
+  {era:"slow", date:"1999.09.30", t:"东海村临界事故（日本）", b:"核燃料加工厂工人违规操作引发临界，2 人死亡，INES 4 级。", acc:true},
+  {era:"slow", date:"2000s", t:"\"核电复兴\"", b:"气候问题与能源安全让核电重回议程。芬兰奥尔基卢奥托 3 号（EPR）2005 年开工，中国引进 AP1000 并大规模建设。"},
+
+  {era:"now", date:"2011.03.11", t:"福岛第一核电站事故（日本）", b:"东日本大地震引发海啸，全厂断电，三台机组堆芯熔毁，INES 7 级。", acc:true},
+  {era:"now", date:"2011", t:"德国决定弃核", b:"福岛事故后德国决定逐步关闭全部核电站；2023 年 4 月 15 日最后三座核电站停运。"},
+  {era:"now", date:"2018", t:"全球首台 EPR 与 AP1000 投运", b:"台山 1 号机组成为全球首台投运的 EPR；三门 1 号机组成为全球首台投运的 AP1000。"},
+  {era:"now", date:"2020.05", t:"浮动核电站投入商运", b:"俄罗斯\"罗蒙诺索夫院士号\"浮动核电站在楚科奇佩韦克投入商运。"},
+  {era:"now", date:"2021.01.30", t:"\"华龙一号\"首堆投运", b:"福清 5 号机组投入商运，中国自主三代核电技术\"华龙一号\"实现商业运行。"},
+  {era:"now", date:"2022", t:"扎波罗热核电站陷入战火", b:"欧洲最大核电站在俄乌战争中被占领，外部电源多次中断，IAEA 派员长期驻站。", acc:true},
+  {era:"now", date:"2023.12.06", t:"石岛湾高温气冷堆示范工程投入商运", b:"全球首座具有第四代核电特征的球床模块式高温气冷堆核电站商运。"},
+  {era:"now", date:"2023–2024", t:"沃格特尔 3、4 号机组投运；COP28 三倍核能宣言", b:"美国三十余年来首批新建核电机组投运。2023 年 COP28 上二十余国宣布力争 2050 年全球核电装机较 2020 年增至三倍。"},
+  {era:"now", date:"2024–2025", t:"科技公司押注核能", b:"数据中心用电激增，微软、谷歌、亚马逊等纷纷与核电企业签约，涉及重启三哩岛 1 号机组、采购小型模块化反应堆（SMR）电力等。"}
+];
+
+const ACCIDENTS = [
+  {name:"切尔诺贝利核事故", en:"Chernobyl", date:"1986-04-26", place:"苏联乌克兰 · 普里皮亚季", lv:7, type:"核电站",
+   what:"4 号机组（RBMK-1000）在低功率下进行汽轮机惰转试验，操作员违规撤出过多控制棒；RBMK 正空泡系数和控制棒\"正向插入效应\"等设计缺陷导致功率瞬间暴增，蒸汽爆炸掀翻堆顶，石墨燃烧近十天。",
+   impact:"放射性物质飘散至欧洲大部分地区。约 35 万人被迁离，建立 30 公里禁区。2016 年新安全掩体覆盖原\"石棺\"。",
+   deaths:"2 人当场死亡，28 人死于急性放射病；WHO 估计受照最多人群中远期癌症死亡约 4000 例",
+   change:"世界核电运营者协会（WANO）成立，提出\"安全文化\""},
+  {name:"福岛第一核电站事故", en:"Fukushima Daiichi", date:"2011-03-11", place:"日本 · 福岛县大熊町、双叶町", lv:7, type:"核电站",
+   what:"9.0 级东日本大地震后，14–15 米高的海啸淹没厂区，应急柴油机和配电设备失效，全厂断电。1–3 号机组失去冷却，堆芯熔毁，1、3、4 号机组厂房发生氢气爆炸。",
+   impact:"最多约 16 万人撤离。大量含放射性的冷却水需处理，2023 年起处理水开始排海，引发周边国家争议。退役预计持续 30–40 年。",
+   deaths:"无急性辐射死亡；1 名工人的肺癌死亡被认定与辐射相关；撤离等原因造成的\"灾害关联死\"逾 2000 人",
+   change:"全球核电\"压力测试\"，德国等国弃核，日本成立核规制委员会"},
+  {name:"克什特姆核事故", en:"Kyshtym", date:"1957-09-29", place:"苏联 · 车里雅宾斯克州马雅克", lv:6, type:"核设施",
+   what:"马雅克钚生产联合体的高放废液储罐冷却系统失效，罐内硝酸盐与醋酸盐干燥后发生化学爆炸，约 70–80 吨废液中的放射性物质被抛入空中。",
+   impact:"形成长约 300 公里的\"东乌拉尔放射性污染带\"，约 1 万余人迁离。苏联长期保密，直到 1989 年才正式承认。",
+   deaths:"具体伤亡难以确证，长期健康影响仍有争议",
+   change:"史上第二严重的核事故，显示核废料管理的风险"},
+  {name:"三哩岛事故", en:"Three Mile Island", date:"1979-03-28", place:"美国 · 宾夕法尼亚州", lv:5, type:"核电站",
+   what:"2 号机组一回路泄压阀卡在开启位置，而控制室指示灯显示\"已关闭\"；操作员误判形势、关小了应急注水，导致冷却剂大量流失，约一半堆芯熔化。",
+   impact:"熔化物留在压力容器内，安全壳发挥了作用，场外辐射剂量很低。但公众对核电的信心受到重创，美国核电订单大量取消。",
+   deaths:"无人死亡，流行病学研究未发现可归因的健康影响",
+   change:"美国成立核电运行研究院（INPO），控制室与人因工程改革"},
+  {name:"温茨凯尔大火", en:"Windscale fire", date:"1957-10-10", place:"英国 · 坎布里亚郡（今塞拉菲尔德）", lv:5, type:"产钚堆",
+   what:"1 号产钚石墨堆在进行\"维格纳能\"释放退火时温度失控，燃料元件起火燃烧。最后以注水灭火。",
+   impact:"碘-131 等释放到大气，周边约 500 平方公里内的牛奶被禁售约一个月。烟囱顶的过滤器拦下了大部分放射性颗粒。",
+   deaths:"无直接死亡；后续估算可能导致约 240 例额外癌症",
+   change:"英国设立独立核设施监管机构"},
+  {name:"乔克河 NRX 事故", en:"Chalk River NRX", date:"1952-12-12", place:"加拿大 · 安大略省", lv:5, type:"研究堆",
+   what:"操作失误与信号误解使多根控制棒未能正确插入，功率激增，部分燃料熔化并发生氢气爆炸。",
+   impact:"大量放射性水积于地下室。美国海军军官、后来的总统吉米·卡特曾率队参与拆解清理。",
+   deaths:"无人死亡",
+   change:"世界上最早的严重反应堆事故之一"},
+  {name:"戈亚尼亚放射源事故", en:"Goiânia", date:"1987-09-13", place:"巴西 · 戈亚斯州戈亚尼亚", lv:5, type:"放射源",
+   what:"一家废弃诊所中遗留的放射治疗设备被拾荒者拆走，内部的铯-137 源被打开，发出蓝光的粉末在亲友间传看、涂抹。",
+   impact:"约 11 万人接受检测，249 人受到污染；大量房屋被拆除，产生约 3500 立方米放射性废物。",
+   deaths:"4 人死亡，其中包括一名 6 岁女孩",
+   change:"推动国际放射源安全管理制度"},
+  {name:"SL-1 反应堆事故", en:"SL-1", date:"1961-01-03", place:"美国 · 爱达荷州国家反应堆试验站", lv:4, type:"军用实验堆",
+   what:"维修中操作员手动将中央控制棒抽出过多，反应堆瞬发临界，数毫秒内功率暴增，蒸汽爆炸将整个压力容器顶起。",
+   impact:"放射性基本限制在厂房内。事故推动了\"单根控制棒卡住仍能停堆\"的设计原则。",
+   deaths:"3 名操作员死亡",
+   change:"美国唯一致死的反应堆事故"},
+  {name:"吕桑实验堆事故", en:"Lucens", date:"1969-01-21", place:"瑞士 · 沃州吕桑", lv:4, type:"实验堆",
+   what:"建在山体洞室中的重水慢化、二氧化碳冷却实验堆，因停堆期间湿气腐蚀燃料元件、冷却通道堵塞，启动后燃料过热熔化、压力管破裂。",
+   impact:"放射性物质污染了洞室，但地下布置阻止了外泄。瑞士随即放弃自主研发核电堆型。",
+   deaths:"无人死亡",
+   change:"瑞士转向引进国外成熟技术"},
+  {name:"圣洛朗核电站事故", en:"Saint-Laurent", date:"1980-03-13", place:"法国 · 卢瓦尔-谢尔省", lv:4, type:"核电站",
+   what:"A2 机组（石墨气冷堆）一块金属板脱落堵塞冷却通道，导致部分燃料元件过热熔化。该站 A1 机组 1969 年也曾发生燃料熔化（同为 4 级）。",
+   impact:"有少量放射性释放，部分在后来才被公开。",
+   deaths:"无人死亡",
+   change:"法国历史上最严重的核电事故"},
+  {name:"东海村 JCO 临界事故", en:"Tokaimura", date:"1999-09-30", place:"日本 · 茨城县东海村", lv:4, type:"燃料加工厂",
+   what:"工人为图省事，用不锈钢桶手工将远超规定量的浓缩铀溶液倒入沉淀槽，引发持续约 20 小时的临界反应。",
+   impact:"周边 350 米内居民疏散，10 公里内约 31 万人被要求留在室内。",
+   deaths:"2 名工人因严重急性放射病死亡",
+   change:"日本加强对核燃料设施的监管"},
+  {name:"布朗斯费里电缆火灾", en:"Browns Ferry fire", date:"1975-03-22", place:"美国 · 阿拉巴马州", lv:null, type:"核电站",
+   what:"工人用蜡烛火焰检测电缆贯穿件的漏风，引燃聚氨酯密封材料，火势沿电缆蔓延约 7 小时，1 号机组多套应急冷却系统失灵。",
+   impact:"操作员靠临时手段维持了冷却，没有放射性释放，但暴露了共因失效风险。",
+   deaths:"无人死亡",
+   change:"美国核电站防火法规（10 CFR 50 附录 R）出台"},
+  {name:"扎波罗热核电站战时危机", en:"Zaporizhzhia", date:"2022-03-04", place:"乌克兰 · 埃涅尔戈达尔", lv:null, type:"核电站",
+   what:"俄乌战争中，欧洲最大核电站（6 台 VVER-1000）遭攻击并被占领，外部电源多次全部中断，只能依靠柴油发电机维持冷却。",
+   impact:"六台机组自 2022 年 9 月起陆续进入冷停堆。IAEA 派专家常驻，提出保护核电站的\"五项原则\"。",
+   deaths:"尚无放射性相关伤亡",
+   change:"首次有大型商用核电站处于交战区，凸显战争对核安全的威胁"}
+];
+
+const LV_COLORS = {7:"var(--l7)",6:"var(--l6)",5:"var(--l5)",4:"var(--l4)",3:"var(--l3)",2:"var(--l2)",1:"var(--l1)",0:"var(--l0)"};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function chips(el, items, onPick){
+  el.innerHTML = items.map((it,i)=>`<button class="chip" data-k="${esc(it.k)}" aria-pressed="${i===0}">${esc(it.label)}</button>`).join("");
+  el.addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", c===b));
+    onPick(b.dataset.k);
+  });
+}
+
+function renderTimeline(filter){
+  const body = document.getElementById("timelineBody");
+  body.innerHTML = ERAS.filter(e=>filter==="all"||e.id===filter).map(era=>{
+    const evs = EVENTS.filter(e=>e.era===era.id);
+    return `<div class="era">${esc(era.name)} <span class="tag">${esc(era.range)}</span><small>${esc(era.desc)}</small></div>
+      <ol class="tl">${evs.map(e=>`<li class="${e.acc?"acc":""}"><span class="date">${esc(e.date)}</span>　<span class="ev-title">${esc(e.t)}</span>${e.acc?'<span class="tag">事故</span>':""}<p class="ev-body">${esc(e.b)}</p></li>`).join("")}</ol>`;
+  }).join("");
+}
+
+function renderAccidents(filter){
+  const list = ACCIDENTS.filter(a=>{
+    if(filter==="all") return true;
+    if(filter==="npp") return a.type==="核电站";
+    if(filter==="none") return a.lv===null;
+    return a.lv===Number(filter);
+  }).sort((a,b)=>(b.lv??-1)-(a.lv??-1) || a.date.localeCompare(b.date));
+  document.getElementById("accCards").innerHTML = list.map(a=>`
+    <article class="card">
+      <div class="top"><h3>${esc(a.name)}</h3>
+        <span class="badge" style="background:${a.lv===null?"var(--l0)":LV_COLORS[a.lv]}">${a.lv===null?"未评级":"INES "+a.lv}</span></div>
+      <div class="meta">${esc(a.date)} · ${esc(a.place)} · ${esc(a.type)}</div>
+      <p><b>经过：</b>${esc(a.what)}</p>
+      <p><b>后果：</b>${esc(a.impact)}</p>
+      <dl><dt>伤亡</dt><dd>${esc(a.deaths)}</dd><dt>影响</dt><dd>${esc(a.change)}</dd></dl>
+    </article>`).join("");
+}
+
+function renderBars(){
+  const counts = {};
+  ACCIDENTS.forEach(a=>{ if(a.lv!==null) counts[a.lv]=(counts[a.lv]||0)+1; });
+  const max = Math.max(...Object.values(counts));
+  document.getElementById("levelBars").innerHTML = [7,6,5,4].map(l=>{
+    const n = counts[l]||0;
+    const names = ACCIDENTS.filter(a=>a.lv===l).map(a=>a.name.replace(/(核事故|事故|核电站事故|大火)$/,"")).join("、");
+    return `<div><b>INES ${l}</b></div><div><div class="bar" style="width:${Math.max(8,n/max*100)}%;background:${LV_COLORS[l]}">${n}</div><div class="note">${esc(names)}</div></div>`;
+  }).join("");
+}
+
+chips(document.getElementById("eraChips"), [{k:"all",label:"全部"}, ...ERAS.map(e=>({k:e.id,label:e.name}))], renderTimeline);
+chips(document.getElementById("accChips"), [
+  {k:"all",label:"全部"},{k:"7",label:"7 级"},{k:"6",label:"6 级"},{k:"5",label:"5 级"},{k:"4",label:"4 级"},
+  {k:"npp",label:"仅核电站"},{k:"none",label:"未评级但影响重大"}], renderAccidents);
+renderTimeline("all"); renderAccidents("all"); renderBars();
+</script>
+</body>
+</html>
